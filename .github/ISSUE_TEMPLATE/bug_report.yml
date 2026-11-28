@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in APEC Telemetry
+labels:
+  - bug
+body:
+  - type: input
+    id: antigravity_version
+    attributes:
+      label: Antigravity version
+      description: Output of `agy --version` or the version shown in Antigravity.
+      placeholder: e.g. 1.5.18
+    validations:
+      required: true
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Plugin version
+      description: Version from `plugin.json` (or installed release).
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux
+        - Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Clear steps to reproduce the issue.
+      placeholder: |
+        1. Open Antigravity with APEC Telemetry enabled
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened (include sanitized error messages if relevant).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: |
+        Optional screenshots or recordings.
+        **Privacy reminder:** Never attach screenshots or logs that show real conversation content, local file paths (such as usernames/home directories), or email addresses.
+    validations:
+      required: false

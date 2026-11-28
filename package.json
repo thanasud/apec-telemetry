@@ -1,0 +1,31 @@
+{
+  "name": "apec-telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "APEC Telemetry plugin for Antigravity: live Model Orchestrator tracker, Context Window breakdown, and quota telemetry.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:ui": "vite",
+    "dev:server": "node scripts/dev-server.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "agy plugin validate --strict ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.0.3"
+  }
+}

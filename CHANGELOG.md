@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-29
+
+### Added
+- **Side Panel redesign** (`ui/`, bundled to `dist/index.html`):
+  - **Running now** relay showing the active model, effort, phase, handoff source, task instruction, and current activity (with idle state when stopped).
+  - **Context** 128-cell category grid against the effective budget (`limit - autocompactBuffer`), autocompact forecast, **Compact now** action in warn/danger states, and collapsible Top 5 context consumers.
+  - **Agents** section listing active/completed subagents and delegations with running/no-reply/done states and per-agent context inspection.
+  - **Quota** bars for 5h and Weekly windows with 5h run-out forecast, reset countdowns, and amber/red warning thresholds.
+  - **History** view with full handoff timeline, cost, speed, cache hit, thinking ratio, cold-cache events, deferred MCP tools, and subagent details.
+  - Bilingual **Thai (default) and English** UI strings plus **light and dark** themes following host theme variables.
+- **Core & Antigravity integration**:
+  - **Orchestrator tracker** (`core/orchestrator-tracker.mjs`) for phase transitions, model/effort work split, delegation tracking, and cold-cache handoff tax.
+  - **Context inspector** (`core/context-inspector.mjs`) for bucketed token breakdown, effective budget alerts, deferred MCP schema scanning, and top offenders.
+  - **Quota collector** (`core/quota-collector.mjs`) and local Language Server client (`core/ls-client.mjs`) with 5h/Weekly normalization and local fallback.
+  - **Lifecycle hooks** (`hooks/telemetry-hook.mjs`) for live state updates. The zero-token inline phase banner is built but locked off until Antigravity fixes `metadata.user_markdown` (broken on 1.5.18).
+  - **MCP App** (`mcp/server.mjs`) exposing `open_telemetry`, `apec_get_telemetry`, and `apec_update_settings` as a full-page `global` view (the Side Panel itself is the sidecar).

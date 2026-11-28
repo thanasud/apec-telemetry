@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "apec-telemetry",
+  "displayName": "APEC Telemetry",
+  "version": "0.1.0",
+  "description": "Live Model Orchestrator tracker (active model, effort, phase handoffs, subagents), Claude-style Context Window breakdown with deferred MCP tools, and quota telemetry.",
+  "logo": "assets/logo.svg",
+  "license": "MIT",
+  "author": {
+    "name": "Thanasud"
+  },
+  "keywords": [
+    "telemetry",
+    "orchestrator",
+    "context-window",
+    "usage",
+    "quota",
+    "monitoring"
+  ],
+  "suggestedPrompts": [
+    "Open the APEC Telemetry dashboard",
+    "Analyze current session Context Window usage and top token consumers",
+    "Summarize Model Orchestrator phases, effort split, and cold-cache overhead"
+  ]
+}

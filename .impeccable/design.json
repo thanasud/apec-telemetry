@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T18:42:17.685Z",
+  "title": "Design System: APEC Telemetry",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#15171b",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222428",
+          "#3d4044",
+          "#5b5e63",
+          "#7e8085",
+          "#a2a5aa",
+          "#c9cace",
+          "#eeeef0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Parchment Ink",
+        "canonical": "#ece6d6",
+        "tonalRamp": [
+          "#0d0b05",
+          "#282419",
+          "#443f32",
+          "#625d50",
+          "#858071",
+          "#aaa496",
+          "#cecac0",
+          "#f0eeeb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#a8a293",
+        "tonalRamp": [
+          "#0d0b05",
+          "#282419",
+          "#443f32",
+          "#635d4f",
+          "#868071",
+          "#aaa496",
+          "#cecac0",
+          "#f0eeeb"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#2c2f36",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21242a",
+          "#3c4047",
+          "#5a5e65",
+          "#7d8088",
+          "#a1a5ad",
+          "#c8cad0",
+          "#edeef0"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track",
+        "canonical": "#262930",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21242a",
+          "#3c4047",
+          "#5a5e66",
+          "#7c8089",
+          "#a1a5ad",
+          "#c8cad0",
+          "#edeef1"
+        ]
+      },
+      "empty": {
+        "role": "neutral",
+        "displayName": "Empty Cell",
+        "canonical": "#23262c",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21242a",
+          "#3d4046",
+          "#5a5e65",
+          "#7d8088",
+          "#a1a5ac",
+          "#c8cad0",
+          "#edeef0"
+        ]
+      },
+      "hatch": {
+        "role": "neutral",
+        "displayName": "Hatch",
+        "canonical": "#3a3d44",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#21242a",
+          "#3d4047",
+          "#5a5e65",
+          "#7d8088",
+          "#a1a4ad",
+          "#c8cad0",
+          "#edeef0"
+        ]
+      },
+      "popover-bg": {
+        "role": "neutral",
+        "displayName": "Popover Ground",
+        "canonical": "#0f1114",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4043",
+          "#5b5e62",
+          "#7e8084",
+          "#a2a5a9",
+          "#c9cbcd",
+          "#eeeeef"
+        ]
+      },
+      "popover-bg-light": {
+        "role": "neutral",
+        "displayName": "Popover Ground (light)",
+        "canonical": "#181a1f",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222429",
+          "#3d4045",
+          "#5b5d64",
+          "#7d8087",
+          "#a2a4ab",
+          "#c8cacf",
+          "#eeeef0"
+        ]
+      },
+      "solid-ink": {
+        "role": "neutral",
+        "displayName": "Solid Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Signal Amber",
+        "canonical": "#e0a526",
+        "tonalRamp": [
+          "#1d0300",
+          "#431300",
+          "#663100",
+          "#875000",
+          "#ac7400",
+          "#d2991c",
+          "#ebc482",
+          "#faedd6"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "#f0524a",
+        "tonalRamp": [
+          "#2d0000",
+          "#610000",
+          "#8b0000",
+          "#b20012",
+          "#dd3f3a",
+          "#ff6c61",
+          "#ffaa9e",
+          "#ffe4df"
+        ]
+      },
+      "phase-plan": {
+        "role": "primary",
+        "displayName": "Plan Blue",
+        "canonical": "#5aa9e6",
+        "tonalRamp": [
+          "#000b27",
+          "#002554",
+          "#004379",
+          "#00639b",
+          "#3687c2",
+          "#60ace7",
+          "#a0d1f9",
+          "#e0f1ff"
+        ]
+      },
+      "phase-execute": {
+        "role": "primary",
+        "displayName": "Execute Green",
+        "canonical": "#3fb27f",
+        "tonalRamp": [
+          "#001402",
+          "#00330d",
+          "#005327",
+          "#007344",
+          "#179766",
+          "#51bc8a",
+          "#9adcb9",
+          "#def5e8"
+        ]
+      },
+      "phase-review": {
+        "role": "primary",
+        "displayName": "Review Violet",
+        "canonical": "#b08be8",
+        "tonalRamp": [
+          "#120028",
+          "#300755",
+          "#4e267b",
+          "#6c479d",
+          "#8f6ac4",
+          "#b390ea",
+          "#d4befc",
+          "#f2eaff"
+        ]
+      },
+      "cat-messages": {
+        "role": "secondary",
+        "displayName": "Category: messages",
+        "canonical": "#c9c2b0",
+        "tonalRamp": [
+          "#0e0b05",
+          "#292417",
+          "#453f30",
+          "#635d4d",
+          "#86806f",
+          "#aba493",
+          "#cfcabf",
+          "#f0eeea"
+        ]
+      },
+      "cat-skills": {
+        "role": "secondary",
+        "displayName": "Category: skills",
+        "canonical": "#4fb3a9",
+        "tonalRamp": [
+          "#00120f",
+          "#00302b",
+          "#004f48",
+          "#006e66",
+          "#279289",
+          "#58b7ad",
+          "#9dd8d1",
+          "#dff3f1"
+        ]
+      },
+      "cat-system-tools": {
+        "role": "secondary",
+        "displayName": "Category: system tools",
+        "canonical": "#7b8fc9",
+        "tonalRamp": [
+          "#040822",
+          "#141f4c",
+          "#2d3c6f",
+          "#495a90",
+          "#6a7eb6",
+          "#8ea3dc",
+          "#bbcaf1",
+          "#e9eefd"
+        ]
+      },
+      "cat-system-prompt-rules": {
+        "role": "secondary",
+        "displayName": "Category: system prompt rules",
+        "canonical": "#a77fb8",
+        "tonalRamp": [
+          "#14031b",
+          "#331340",
+          "#522e61",
+          "#724c81",
+          "#966fa6",
+          "#bb93cc",
+          "#dabfe6",
+          "#f4eaf9"
+        ]
+      },
+      "cat-custom-agents": {
+        "role": "secondary",
+        "displayName": "Category: custom agents",
+        "canonical": "#d8789a",
+        "tonalRamp": [
+          "#21000b",
+          "#4a0023",
+          "#6f183f",
+          "#933a5d",
+          "#ba5d7f",
+          "#e183a4",
+          "#f7b5ca",
+          "#ffe7ee"
+        ]
+      },
+      "cat-mcp": {
+        "role": "secondary",
+        "displayName": "Category: mcp",
+        "canonical": "#9aa86a",
+        "tonalRamp": [
+          "#090e00",
+          "#202800",
+          "#3b4602",
+          "#586428",
+          "#7a884b",
+          "#9fac70",
+          "#c6d0a8",
+          "#edf1e2"
+        ]
+      },
+      "ground-light": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "#f6f5f0",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252421",
+          "#41403c",
+          "#5e5e59",
+          "#81807c",
+          "#a5a5a0",
+          "#cbcac7",
+          "#efeeed"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#181a1f",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222429",
+          "#3d4045",
+          "#5b5d64",
+          "#7d8087",
+          "#a2a4ab",
+          "#c8cacf",
+          "#eeeef0"
+        ]
+      },
+      "ink-2-light": {
+        "role": "neutral",
+        "displayName": "Faded Ink (light)",
+        "canonical": "#57534a",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#433f37",
+          "#615d54",
+          "#848076",
+          "#a8a49a",
+          "#cdcac3",
+          "#efeeec"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Hairline (light)",
+        "canonical": "#d8d4c9",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#434037",
+          "#615d54",
+          "#848076",
+          "#a8a49a",
+          "#cdcac3",
+          "#efeeec"
+        ]
+      },
+      "track-light": {
+        "role": "neutral",
+        "displayName": "Track (light)",
+        "canonical": "#e6e2d8",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241d",
+          "#433f37",
+          "#615d55",
+          "#848077",
+          "#a8a49b",
+          "#cdcac4",
+          "#efeeec"
+        ]
+      },
+      "empty-light": {
+        "role": "neutral",
+        "displayName": "Empty Cell (light)",
+        "canonical": "#cfcbc0",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#434036",
+          "#615d54",
+          "#848076",
+          "#a8a49a",
+          "#cdcac3",
+          "#efeeec"
+        ]
+      },
+      "hatch-light": {
+        "role": "neutral",
+        "displayName": "Hatch (light)",
+        "canonical": "#aba699",
+        "tonalRamp": [
+          "#0d0b06",
+          "#27241a",
+          "#443f34",
+          "#625d51",
+          "#858073",
+          "#a9a498",
+          "#cecac2",
+          "#efeeeb"
+        ]
+      },
+      "warn-light": {
+        "role": "tertiary",
+        "displayName": "Signal Amber (light)",
+        "canonical": "#8c5a00",
+        "tonalRamp": [
+          "#1b0400",
+          "#401700",
+          "#623300",
+          "#835100",
+          "#a8742b",
+          "#ce9956",
+          "#e8c498",
+          "#f9ecdd"
+        ]
+      },
+      "danger-light": {
+        "role": "tertiary",
+        "displayName": "Signal Red (light)",
+        "canonical": "#c42b23",
+        "tonalRamp": [
+          "#2c0000",
+          "#5f0000",
+          "#890000",
+          "#b00d0d",
+          "#db4337",
+          "#ff6e5f",
+          "#ffab9d",
+          "#ffe4de"
+        ]
+      },
+      "phase-plan-light": {
+        "role": "primary",
+        "displayName": "Plan Blue (light)",
+        "canonical": "#1864ab",
+        "tonalRamp": [
+          "#00082c",
+          "#00205c",
+          "#003f83",
+          "#105fa5",
+          "#3c83cd",
+          "#64a9f3",
+          "#a1cfff",
+          "#e0f0ff"
+        ]
+      },
+      "phase-execute-light": {
+        "role": "primary",
+        "displayName": "Execute Green (light)",
+        "canonical": "#157347",
+        "tonalRamp": [
+          "#001202",
+          "#00310d",
+          "#005026",
+          "#0e6f44",
+          "#3e9465",
+          "#68b98a",
+          "#a5d9b8",
+          "#e2f4e8"
+        ]
+      },
+      "phase-review-light": {
+        "role": "primary",
+        "displayName": "Review Violet (light)",
+        "canonical": "#6f42c1",
+        "tonalRamp": [
+          "#130035",
+          "#30006c",
+          "#4c1195",
+          "#693bba",
+          "#8b61e2",
+          "#ae89ff",
+          "#d0bbff",
+          "#f0e9ff"
+        ]
+      },
+      "cat-messages-light": {
+        "role": "secondary",
+        "displayName": "Category: messages (light)",
+        "canonical": "#454139",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241d",
+          "#433f37",
+          "#615d55",
+          "#848077",
+          "#a9a49b",
+          "#cdcac4",
+          "#efeeec"
+        ]
+      },
+      "cat-skills-light": {
+        "role": "secondary",
+        "displayName": "Category: skills (light)",
+        "canonical": "#217a72",
+        "tonalRamp": [
+          "#00110e",
+          "#002f2a",
+          "#004d46",
+          "#086c65",
+          "#3c9088",
+          "#66b5ac",
+          "#a4d6d0",
+          "#e1f3f0"
+        ]
+      },
+      "cat-system-tools-light": {
+        "role": "secondary",
+        "displayName": "Category: system tools (light)",
+        "canonical": "#445996",
+        "tonalRamp": [
+          "#030725",
+          "#111e51",
+          "#293b75",
+          "#455a97",
+          "#667dbd",
+          "#8aa2e3",
+          "#b8caf7",
+          "#e8eeff"
+        ]
+      },
+      "cat-system-prompt-rules-light": {
+        "role": "secondary",
+        "displayName": "Category: system prompt rules (light)",
+        "canonical": "#7c4d94",
+        "tonalRamp": [
+          "#150020",
+          "#360a49",
+          "#55276b",
+          "#75468d",
+          "#9969b3",
+          "#be8ed8",
+          "#ddbcef",
+          "#f5e9fc"
+        ]
+      },
+      "cat-custom-agents-light": {
+        "role": "secondary",
+        "displayName": "Category: custom agents (light)",
+        "canonical": "#a84266",
+        "tonalRamp": [
+          "#230009",
+          "#4e0020",
+          "#740d3b",
+          "#983459",
+          "#c1587b",
+          "#e87e9f",
+          "#fcb2c7",
+          "#ffe6ed"
+        ]
+      },
+      "cat-mcp-light": {
+        "role": "secondary",
+        "displayName": "Category: mcp (light)",
+        "canonical": "#5f6e2d",
+        "tonalRamp": [
+          "#080e00",
+          "#1f2900",
+          "#394600",
+          "#566524",
+          "#788847",
+          "#9dad6d",
+          "#c5d1a6",
+          "#ecf1e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Active model name in Running now; one per screen."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Pool names, key-value values, context headline, bold inline values."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text, fact rows, inputs."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Legend, notes, agent and table rows, buttons, popovers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Condensed uppercase caps for section headings, fact keys, field labels, phase tags, flags."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Top-bar wordmark only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-color",
+        "value": "120ms ease",
+        "purpose": "Colour, background and border transitions on buttons and icon buttons."
+      },
+      {
+        "name": "chevron-turn",
+        "value": "transform 140ms ease-out",
+        "purpose": "Disclosure chevron rotation."
+      },
+      {
+        "name": "now-switch",
+        "value": "180ms ease-out, opacity 0→1, translateY 4px→0",
+        "purpose": "Running-now block when the active step changes; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "popover-fade",
+        "value": "opacity 100ms ease",
+        "purpose": "Info-tip popover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column-max",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Quiet outlined action, e.g. Compact or Save.",
+      "html": "<button class=\"ds-btn\">Compact</button>",
+      "css": ".ds-btn{font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;border:1px solid var(--rule,#2c2f36);background:transparent;color:var(--ink,#ece6d6);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease}.ds-btn:hover{background:var(--track,#262930);border-color:var(--ink-2,#a8a293)}.ds-btn:focus-visible{outline:2px solid var(--ink,#ece6d6);outline-offset:2px}"
+    },
+    {
+      "name": "Warn Button",
+      "kind": "button",
+      "refersTo": "button-warn",
+      "description": "Compact suggestion at warn level.",
+      "html": "<button class=\"ds-btn ds-btn-warn\">Compact</button>",
+      "css": ".ds-btn{font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;border:1px solid var(--rule,#2c2f36);background:transparent;color:var(--ink,#ece6d6);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease}.ds-btn:hover{background:var(--track,#262930);border-color:var(--ink-2,#a8a293)}.ds-btn:focus-visible{outline:2px solid var(--ink,#ece6d6);outline-offset:2px}.ds-btn-warn{border-color:var(--warn,#e0a526);color:var(--warn,#e0a526)}.ds-btn-warn:hover{border-color:var(--warn,#e0a526)}"
+    },
+    {
+      "name": "Danger Solid Button",
+      "kind": "button",
+      "refersTo": "button-danger-solid",
+      "description": "Compact now, only at danger level.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Compact now</button>",
+      "css": ".ds-btn{font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;border:1px solid var(--rule,#2c2f36);background:transparent;color:var(--ink,#ece6d6);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease}.ds-btn:hover{background:var(--track,#262930);border-color:var(--ink-2,#a8a293)}.ds-btn:focus-visible{outline:2px solid var(--ink,#ece6d6);outline-offset:2px}.ds-btn-danger{background:var(--danger,#f0524a);border-color:var(--danger,#f0524a);color:var(--solid-ink,#111111)}.ds-btn-danger:hover{background:var(--danger,#f0524a);border-color:var(--danger,#f0524a);opacity:0.9}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "icon-button",
+      "description": "Brand wordmark, icon buttons and LIVE status.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-brand\">APEC TELEMETRY</span><span class=\"ds-right\"><button class=\"ds-icon\" aria-label=\"Refresh\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 8A5 5 0 1 1 11.5 4.46\"/><path d=\"M13 2.5V5.2H10.3\"/></svg></button><button class=\"ds-icon\">EN</button><span class=\"ds-live\"><i></i>LIVE</span></span></header>",
+      "css": ".ds-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 16px 9px;border-bottom:1px solid var(--rule,#2c2f36);background:var(--ground,#15171b);color:var(--ink,#ece6d6);font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif)}.ds-brand{font-stretch:75%;font-weight:800;font-size:13px;letter-spacing:0.08em}.ds-right{display:flex;align-items:center;gap:6px}.ds-icon{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--ink-2,#a8a293);font:inherit;font-size:11px;font-weight:700;font-stretch:75%;letter-spacing:0.05em;cursor:pointer;transition:color 120ms ease,background-color 120ms ease}.ds-icon:hover{color:var(--ink,#ece6d6);background:var(--track,#262930)}.ds-icon:focus-visible{outline:2px solid var(--ink,#ece6d6);outline-offset:2px}.ds-live{display:inline-flex;align-items:center;gap:6px;font-stretch:75%;font-weight:800;font-size:11px;letter-spacing:0.06em;color:var(--phase-execute,#3fb27f)}.ds-live i{width:7px;height:7px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Settings field with caps label.",
+      "html": "<label class=\"ds-field\"><span>Warn at</span><input value=\"70%\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:4px}.ds-field span{font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-size:11px;line-height:1.3;color:var(--ink-2,#a8a293)}.ds-field input{background:var(--track,#262930);color:var(--ink,#ece6d6);border:1px solid var(--rule,#2c2f36);border-radius:4px;padding:6px 8px;font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-size:13px}.ds-field input:focus-visible{outline:2px solid var(--ink,#ece6d6);outline-offset:2px}"
+    },
+    {
+      "name": "State Flag",
+      "kind": "chip",
+      "refersTo": "state-flag-warn",
+      "description": "Inline warn/danger chip after a value.",
+      "html": "<span class=\"ds-flag ds-flag-warn\">Near limit</span> <span class=\"ds-flag ds-flag-danger\">Compact</span>",
+      "css": ".ds-flag{display:inline-block;font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-stretch:75%;font-weight:800;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;padding:1px 6px;border-radius:3px;color:var(--solid-ink,#111111)}.ds-flag-warn{background:var(--warn,#e0a526)}.ds-flag-danger{background:var(--danger,#f0524a)}"
+    },
+    {
+      "name": "Quota Bar",
+      "kind": "custom",
+      "refersTo": "quota-track",
+      "description": "Ruled quota row: label, 8px bar, value; turns amber/red at threshold.",
+      "html": "<div class=\"ds-q\"><span class=\"ds-q-l\">5H</span><span class=\"ds-q-t\"><i style=\"width:11%\"></i></span><span class=\"ds-q-v\">11.3%</span></div><div class=\"ds-q\"><span class=\"ds-q-l\">WEEK</span><span class=\"ds-q-t ok\"><i style=\"width:71%\"></i></span><span class=\"ds-q-v ok\">70.9%</span></div>",
+      "css": ".ds-q{display:grid;grid-template-columns:42px minmax(0,1fr) 56px;align-items:center;gap:0 8px;margin-top:5px;font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink,#ece6d6)}.ds-q-l{font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-size:11px;line-height:1.3;color:var(--ink-2,#a8a293)}.ds-q-t{height:8px;background:var(--track,#262930);border-radius:4px;overflow:hidden}.ds-q-t i{display:block;height:100%;border-radius:4px;background:var(--warn,#e0a526)}.ds-q-t.ok i{background:var(--ink,#ece6d6)}.ds-q-v{text-align:right;color:var(--warn,#e0a526);font-weight:700}.ds-q-v.ok{color:var(--ink-2,#a8a293);font-weight:400}"
+    },
+    {
+      "name": "Context Cell Grid",
+      "kind": "custom",
+      "refersTo": "context-grid",
+      "description": "16-column counted grid of context cells with hatched autocompact buffer.",
+      "html": "<div class=\"ds-grid\"><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"m\"></i><i class=\"s\"></i><i class=\"t\"></i><i class=\"a\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"b\"></i><i class=\"b\"></i><i class=\"b\"></i><i class=\"b\"></i></div>",
+      "css": ".ds-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:420px}.ds-grid i{display:block;height:13px;border-radius:1px;background:var(--empty,#23262c)}.ds-grid i.m{background:var(--cat-messages,#c9c2b0)}.ds-grid i.s{background:var(--cat-skills,#4fb3a9)}.ds-grid i.t{background:var(--cat-systemTools,#7b8fc9)}.ds-grid i.a{background:var(--cat-customAgents,#d8789a)}.ds-grid i.b{background:repeating-linear-gradient(135deg,var(--hatch,#3a3d44) 0 2px,var(--empty,#23262c) 2px 5px)}"
+    },
+    {
+      "name": "Relay Rail",
+      "kind": "custom",
+      "refersTo": "relay-rail",
+      "description": "Running-now hand-over: previous-phase dot, arrow, current-phase dot beside the 24px model name.",
+      "html": "<div class=\"ds-relay\"><div class=\"ds-rail\"><i class=\"f\"></i><i class=\"l\"></i><i class=\"ar\"></i><i class=\"t\"></i></div><div><div class=\"ds-from\">Handed over by <b>Model A</b> after planning</div><div class=\"ds-model\">Model B</div><div class=\"ds-sub\">High effort · <b>Executing the plan</b></div></div></div>",
+      "css": ".ds-relay{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;font-family:var(--font-ui,'Archivo Variable',system-ui,sans-serif);color:var(--ink,#ece6d6)}.ds-rail{position:relative}.ds-rail i{position:absolute}.ds-rail .f{left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--phase-plan,#5aa9e6)}.ds-rail .l{left:8px;top:16px;bottom:26px;width:2px;background:var(--ink-2,#a8a293)}.ds-rail .ar{left:4px;bottom:20px;border:5px solid transparent;border-top:6px solid var(--ink-2,#a8a293);border-bottom:0}.ds-rail .t{left:2px;bottom:3px;width:14px;height:14px;border-radius:50%;background:var(--phase-execute,#3fb27f)}.ds-from{font-size:12px;color:var(--ink-2,#a8a293);padding-bottom:10px}.ds-from b{color:var(--ink,#ece6d6);font-weight:600}.ds-model{font-size:24px;font-weight:800;letter-spacing:-0.01em;line-height:1.12}.ds-sub{font-size:13px;margin-top:3px;color:var(--ink-2,#a8a293)}.ds-sub b{color:var(--phase-execute,#3fb27f);font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Timetable",
+    "overview": "**Creative North Star: \"The Printed Timetable\"**\n\nThe panel reads like a station timetable printed on the host's own paper: one narrow column, hairline rules between sections, condensed uppercase labels set against tabular numerals, and nothing raised off the page. Every value sits on a ruled line where the eye expects it, so the two questions a developer brings mid-session — what is running, and how full is the context — are answered in a single downward glance.\n\nDensity is high but calm. Ground and ink are warm, slightly papery neutrals that defer to the host theme when it supplies its own variables. Colour carries meaning only: three phase hues name plan, execute and review; six muted category hues tell context consumers apart; amber and red appear only when something needs attention. The one moment of scale is the 24px model name under the \"Running now\" relay rail; everything else lives within 11–13px.\n\nThe system refuses the category default of a dark dashboard of nested cards, glows and neon accents. There are no cards, no shadows and no gradients other than the hatch pattern that marks the autocompact buffer.",
+    "keyCharacteristics": [
+      "One 480px-max column, 16px side gutter, sections separated by 1px hairline rules.",
+      "Archivo Variable throughout; condensed (75% width) uppercase caps for labels, tabular numerals for every figure.",
+      "Host-tinted ground and ink with full light and dark palettes.",
+      "Meaningful colour only: phase hues, category hues, and reserved warn/danger.",
+      "Data drawn as printed marks: a 16×8 counted cell grid, 8px ruled bars, small dots on a relay rail."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Signal Rule",
+        "body": "Amber and red mean \"act or watch\" and nothing else. They never decorate, never mark a phase, and never appear at rest.",
+        "section": "colors"
+      },
+      {
+        "name": "The Phase Owns the Hue Rule",
+        "body": "Blue, green and violet name plan, execute and review wherever those phases appear — relay dots, phase tags, subagent dots. No other element borrows them, except green for LIVE.",
+        "section": "colors"
+      },
+      {
+        "name": "The Host Paper Rule",
+        "body": "Ground and ink resolve through the host's theme variables first; the theme palette is only the fallback. Never hard-code a background on a section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change — tokens, percentages, counts, costs, times — is set with tabular numerals so live updates never jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Big Name Rule",
+        "body": "Only the running model's name is set large. Section titles stay at label size; hierarchy comes from rules and position, not from type scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Card Rule",
+        "body": "Group content with a 1px rule and spacing. Do not wrap sections in bordered or shadowed boxes.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** separate every section and row with a 1px rule in the rule colour and let spacing (14px / 16px) do the rest.",
+      "**Do** set every changing figure with tabular numerals.",
+      "**Do** use condensed 11px uppercase caps (75% width, 0.06em) for section headings, fact keys and field labels.",
+      "**Do** colour a phase by its own hue everywhere it appears, and keep amber and red for threshold states only.",
+      "**Do** resolve ground and ink through host theme variables and keep both light and dark palettes in step.",
+      "**Do** keep the running model name as the only 24px text on the screen."
+    ],
+    "donts": [
+      "**Don't** wrap sections in cards, add drop shadows, or add glows or neon accents.",
+      "**Don't** use amber or red for anything other than warn and danger states.",
+      "**Don't** introduce new type sizes between 13px and 24px.",
+      "**Don't** use emoji or text glyphs as icons; icons are inline stroked SVG.",
+      "**Don't** load fonts or assets from the network at runtime; Archivo is bundled."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- A context-grid block giving you side-eye: "really? another 200K tokens?" -->
+  <rect x="7" y="9" width="114" height="110" rx="23" fill="#FFF6DD"/>
+  <rect x="12" y="14" width="104" height="100" rx="18" fill="#15171B"/>
+  <rect x="24" y="26" width="24" height="16" rx="3" fill="#ECE6D6"/>
+  <rect x="52" y="26" width="24" height="16" rx="3" fill="#ECE6D6"/>
+  <rect x="80" y="26" width="24" height="16" rx="3" fill="#4FB3A9"/>
+  <ellipse cx="42" cy="66" rx="15" ry="13" fill="#FFF6DD"/>
+  <ellipse cx="86" cy="66" rx="15" ry="13" fill="#FFF6DD"/>
+  <circle cx="51" cy="68" r="6.5" fill="#15171B"/>
+  <circle cx="95" cy="68" r="6.5" fill="#15171B"/>
+  <path d="M27 58 H57" stroke="#15171B" stroke-width="7"/>
+  <path d="M71 58 H101" stroke="#15171B" stroke-width="7"/>
+  <path d="M50 94 Q64 88 80 95" stroke="#E0A526" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,59 @@
+name: Feature Request
+description: Suggest a feature or improvement for APEC Telemetry
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem does this solve, or what workflow are you trying to improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or UI change you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternative approaches you considered.
+    validations:
+      required: false
+  - type: input
+    id: antigravity_version
+    attributes:
+      label: Antigravity version
+      placeholder: e.g. 1.5.18
+    validations:
+      required: false
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux
+        - Windows
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or mockups
+      description: |
+        Optional mockups or reference screenshots.
+        **Privacy reminder:** Never attach screenshots or logs that show real conversation content, local file paths (such as usernames/home directories), or email addresses.
+    validations:
+      required: false

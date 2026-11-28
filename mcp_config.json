@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dashboard": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/server.mjs"
+      ],
+      "env": {
+        "APEC_PLUGIN_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

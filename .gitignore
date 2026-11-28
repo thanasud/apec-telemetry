@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+.apec-dev-data/
+.superpowers/
+.claude/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/build/
+coverage/
+*.tgz
+.impeccable/hook.cache.json
+.impeccable/live/
