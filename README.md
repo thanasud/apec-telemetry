@@ -56,12 +56,13 @@ Then in Antigravity:
 
 ## Compatibility and known limitations
 
-This is an early release, tested on one setup so far. Reports from other setups are very welcome: please [open an issue](https://github.com/thanasud/apec-telemetry/issues/new/choose).
+This is an early release, tested on macOS and Windows so far. Reports from other setups are very welcome: please [open an issue](https://github.com/thanasud/apec-telemetry/issues/new/choose).
 
 | | Status |
 |---|---|
 | macOS, Antigravity 1.5.18 | Tested daily by the author |
-| Windows, Linux | Not tested yet. Antigravity's data paths or Language Server discovery may differ. |
+| Windows | Fresh install of v0.1.1 tested and working |
+| Linux | Not tested yet. Antigravity's data paths or Language Server discovery may differ. |
 | Gemini models (incl. orchestrated plan → execute) | Tested |
 | Claude and GPT models in Antigravity | Tracked, but cost shows only for models with a built-in reference price |
 
