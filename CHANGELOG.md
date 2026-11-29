@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
+### Changed
+- New token-muncher logo and README banners.
+- CI uses `actions/checkout` and `actions/setup-node` v7.
+- Dependabot no longer opens semver-major npm upgrades; those are done by hand.
+
+### Added
+- README section on compatibility (tested setups) and known limitations.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
@@ -23,3 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Quota collector** (`core/quota-collector.mjs`) and local Language Server client (`core/ls-client.mjs`) with 5h/Weekly normalization and local fallback.
   - **Lifecycle hooks** (`hooks/telemetry-hook.mjs`) for live state updates. The zero-token inline phase banner is built but locked off until Antigravity fixes `metadata.user_markdown` (broken on 1.5.18).
   - **MCP App** (`mcp/server.mjs`) exposing `open_telemetry`, `apec_get_telemetry`, and `apec_update_settings` as a full-page `global` view (the Side Panel itself is the sidecar).
+
+[Unreleased]: https://github.com/thanasud/apec-telemetry/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/thanasud/apec-telemetry/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/thanasud/apec-telemetry/releases/tag/v0.1.0

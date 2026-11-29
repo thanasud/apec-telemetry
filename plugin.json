@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "apec-telemetry",
   "displayName": "APEC Telemetry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Live Model Orchestrator tracker (active model, effort, phase handoffs, subagents), Claude-style Context Window breakdown with deferred MCP tools, and quota telemetry.",
   "logo": "assets/logo.svg",
   "license": "MIT",

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml"><img src="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/version-0.1.0-ece6d6?labelColor=15171b" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-ece6d6?labelColor=15171b" alt="Version 0.1.1">
   <img src="https://img.shields.io/badge/Antigravity-plugin-e0a526?labelColor=15171b" alt="Antigravity plugin">
   <img src="https://img.shields.io/badge/node-%E2%89%A522-3fb27f?labelColor=15171b" alt="Node 22 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5aa9e6?labelColor=15171b" alt="MIT license"></a>
@@ -53,6 +53,24 @@ Then in Antigravity:
 
 - Open **Plugins → APEC Telemetry** in the side pane for the live panel, or from the left sidebar for the full-page view.
 - Or type `/telemetry` in chat.
+
+## Compatibility and known limitations
+
+This is an early release, tested on one setup so far. Reports from other setups are very welcome: please [open an issue](https://github.com/thanasud/apec-telemetry/issues/new/choose).
+
+| | Status |
+|---|---|
+| macOS, Antigravity 1.5.18 | Tested daily by the author |
+| Windows, Linux | Not tested yet. Antigravity's data paths or Language Server discovery may differ. |
+| Gemini models (incl. orchestrated plan → execute) | Tested |
+| Claude and GPT models in Antigravity | Tracked, but cost shows only for models with a built-in reference price |
+
+Known limitations:
+
+- **Inline chat banner is locked off.** Antigravity 1.5.18 drops `metadata.user_markdown`. The setting unlocks once Antigravity fixes it.
+- **The quota forecast needs history.** "Runs out in ~X" appears after about 10 minutes of samples. Until then you see only the reset time.
+- **Reload after edits.** Antigravity caches the sidecar, so after changing `core/` or `sidecars/`, toggle the plugin off and on.
+- **The context breakdown is an estimate.** Category sizes are scaled to the exact token total the model reports, so the total is exact but the split is approximate.
 
 ## Privacy and the zero-token promise
 

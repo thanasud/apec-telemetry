@@ -89,7 +89,7 @@ export async function createTelemetryClient(): Promise<TelemetryClient> {
 
   const isIframe = typeof window !== 'undefined' && window.parent && window.parent !== window;
   if (isIframe) {
-    const app = new App({ name: 'APEC Telemetry', version: '0.1.0' }, {});
+    const app = new App({ name: 'APEC Telemetry', version: '0.1.1' }, {});
     const listeners = new Set<(snap: TelemetrySnapshot) => void>();
 
     app.ontoolresult = (result) => {
