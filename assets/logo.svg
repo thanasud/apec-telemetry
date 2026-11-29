@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <!-- A context-grid block giving you side-eye: "really? another 200K tokens?" -->
-  <rect x="7" y="9" width="114" height="110" rx="23" fill="#FFF6DD"/>
-  <rect x="12" y="14" width="104" height="100" rx="18" fill="#15171B"/>
-  <rect x="24" y="26" width="24" height="16" rx="3" fill="#ECE6D6"/>
-  <rect x="52" y="26" width="24" height="16" rx="3" fill="#ECE6D6"/>
-  <rect x="80" y="26" width="24" height="16" rx="3" fill="#4FB3A9"/>
-  <ellipse cx="42" cy="66" rx="15" ry="13" fill="#FFF6DD"/>
-  <ellipse cx="86" cy="66" rx="15" ry="13" fill="#FFF6DD"/>
-  <circle cx="51" cy="68" r="6.5" fill="#15171B"/>
-  <circle cx="95" cy="68" r="6.5" fill="#15171B"/>
-  <path d="M27 58 H57" stroke="#15171B" stroke-width="7"/>
-  <path d="M71 58 H101" stroke="#15171B" stroke-width="7"/>
-  <path d="M50 94 Q64 88 80 95" stroke="#E0A526" stroke-width="6" stroke-linecap="round"/>
+  <!-- A blob happily munching your context tokens. Crumbs included. -->
+  <path d="M64 12 C98 12 116 32 116 66 C116 100 96 118 64 118 C32 118 12 100 12 66 C12 32 30 12 64 12 Z" fill="#FFF6DD"/>
+  <path d="M64 18 C94 18 110 35 110 66 C110 96 93 112 64 112 C35 112 18 96 18 66 C18 35 34 18 64 18 Z" fill="#3FB27F" stroke="#15171B" stroke-width="6"/>
+  <path d="M38 44 Q45 38 52 44" stroke="#15171B" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M74 40 L90 34" stroke="#15171B" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="45" cy="54" r="5.5" fill="#15171B"/>
+  <circle cx="82" cy="52" r="6.5" fill="#15171B"/>
+  <circle cx="84" cy="50" r="2.2" fill="#FFF6DD"/>
+  <path d="M34 70 Q64 104 96 68 Z" fill="#15171B" stroke="#15171B" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="55" y="70" width="20" height="16" rx="3" fill="#ECE6D6" transform="rotate(-12 65 78)"/>
+  <path d="M60 72 L63 78 L58 82" stroke="#15171B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-12 65 78)"/>
+  <rect x="100" y="84" width="10" height="8" rx="2" fill="#ECE6D6" stroke="#15171B" stroke-width="3" transform="rotate(18 105 88)"/>
+  <rect x="104" y="100" width="7" height="6" rx="1.5" fill="#ECE6D6" stroke="#15171B" stroke-width="2.5" transform="rotate(-20 107 103)"/>
 </svg>
