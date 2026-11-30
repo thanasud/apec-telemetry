@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- English is now the default language for new installs. A language you already picked is kept; switch any time with the EN/TH button.
 - README: Windows confirmed working (fresh install of 0.1.1).
 
 ## [0.1.1] - 2026-11-29

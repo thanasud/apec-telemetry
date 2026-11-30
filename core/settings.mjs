@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   compactDangerPct: 85,
   autoFollowActive: true,
   quotaDisplayMode: 'remaining',
-  language: 'th',
+  language: 'en',
 });
 
 function clampPct(val, fallback) {

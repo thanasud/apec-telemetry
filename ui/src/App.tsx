@@ -108,7 +108,7 @@ export function App() {
     setSnapshot((prev) => (prev ? { ...prev, settings: nextSettings } : prev));
   };
 
-  const lang = snapshot?.settings?.language || 'th';
+  const lang = snapshot?.settings?.language || 'en';
 
   if (!snapshot) {
     return (

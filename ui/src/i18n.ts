@@ -354,7 +354,7 @@ const DICT = {
 } as const;
 
 export function tr(lang: LanguageCode, key: keyof typeof DICT.en, vars?: Record<string, string | number>): string {
-  const table: Record<keyof typeof DICT.en, string> = DICT[lang === 'en' ? 'en' : 'th'];
+  const table: Record<keyof typeof DICT.en, string> = DICT[lang === 'th' ? 'th' : 'en'];
   let text: string = table[key] ?? DICT.en[key] ?? String(key);
   if (vars) {
     for (const [k, v] of Object.entries(vars)) {

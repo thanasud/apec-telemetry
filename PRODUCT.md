@@ -23,7 +23,7 @@ Reads Antigravity's own local transcripts, Language Server quota RPCs, and lifec
 - Main surface: the sidecar Side Panel (`aux_pane`) beside the chat, roughly 360–480px wide, open all session long. Live updates arrive by long-polling every few seconds.
 - Secondary surfaces: the `open_telemetry` MCP App (side pane "+" menu and full-page global view) share the same single-file UI (`dist/index.html`).
 - The host supplies light or dark theme variables; the UI must work in both.
-- Language: Thai (default) and English, switchable in the panel.
+- Language: English (default) and Thai, switchable in the panel.
 
 ## Capabilities and Constraints
 - Must stay visible without a click: active model + effort + phase, context fullness, quota pools (5h and weekly remaining, reset time), recent handoffs, context breakdown by category.
