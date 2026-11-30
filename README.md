@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml"><img src="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/version-0.1.1-ece6d6?labelColor=15171b" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.1.2-ece6d6?labelColor=15171b" alt="Version 0.1.2">
   <img src="https://img.shields.io/badge/Antigravity-plugin-e0a526?labelColor=15171b" alt="Antigravity plugin">
   <img src="https://img.shields.io/badge/node-%E2%89%A522-3fb27f?labelColor=15171b" alt="Node 22 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5aa9e6?labelColor=15171b" alt="MIT license"></a>

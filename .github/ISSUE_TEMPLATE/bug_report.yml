@@ -16,7 +16,7 @@ body:
     attributes:
       label: Plugin version
       description: Version from `plugin.json` (or installed release).
-      placeholder: e.g. 0.1.1
+      placeholder: e.g. 0.1.2
     validations:
       required: true
   - type: dropdown

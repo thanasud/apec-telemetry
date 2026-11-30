@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-30
+
 ### Added
 - In-panel update notice when a newer GitHub release is available, with a release-notes link, one-click copy of the update command (`agy plugin install https://github.com/thanasud/apec-telemetry`), per-version dismissal, and a daily check toggle in Settings.
 - Direct install from the GitHub repository URL (`agy plugin install https://github.com/thanasud/apec-telemetry`).
@@ -44,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Lifecycle hooks** (`hooks/telemetry-hook.mjs`) for live state updates. The zero-token inline phase banner is built but locked off until Antigravity fixes `metadata.user_markdown` (broken on 1.5.18).
   - **MCP App** (`mcp/server.mjs`) exposing `open_telemetry`, `apec_get_telemetry`, and `apec_update_settings` as a full-page `global` view (the Side Panel itself is the sidecar).
 
-[Unreleased]: https://github.com/thanasud/apec-telemetry/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/thanasud/apec-telemetry/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/thanasud/apec-telemetry/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/thanasud/apec-telemetry/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/thanasud/apec-telemetry/releases/tag/v0.1.0

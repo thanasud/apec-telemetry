@@ -1,6 +1,6 @@
 {
   "name": "apec-telemetry",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "APEC Telemetry plugin for Antigravity: live Model Orchestrator tracker, Context Window breakdown, and quota telemetry.",
