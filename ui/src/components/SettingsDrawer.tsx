@@ -99,6 +99,22 @@ export function SettingsDrawer({
         </select>
       </div>
 
+      <div className="field-group">
+        <label htmlFor="apec-setting-updates" className="field-check">
+          <input
+            id="apec-setting-updates"
+            type="checkbox"
+            checked={settings.checkForUpdates}
+            aria-describedby="apec-setting-updates-hint"
+            onChange={(e) => onUpdate({ checkForUpdates: e.target.checked })}
+          />
+          <span>{tr(lang, 'checkForUpdatesLabel')}</span>
+        </label>
+        <p id="apec-setting-updates-hint" className="field-hint">
+          {tr(lang, 'checkForUpdatesHint')}
+        </p>
+      </div>
+
       <div className="settings-actions">
         <button type="button" className="btn" onClick={onReset}>
           {tr(lang, 'resetSettings')}

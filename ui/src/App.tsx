@@ -9,6 +9,7 @@ import { AgentsSection } from './components/AgentsSection';
 import { QuotaSection } from './components/QuotaSection';
 import { HistoryView } from './components/HistoryView';
 import { SettingsDrawer } from './components/SettingsDrawer';
+import { UpdateNotice } from './components/UpdateNotice';
 
 type ViewMode = 'main' | 'history';
 
@@ -159,6 +160,12 @@ export function App() {
         />
       ) : (
         <>
+          <UpdateNotice
+            lang={lang}
+            update={snapshot.update}
+            onOpenExternal={(url) => client?.openExternal(url)}
+          />
+
           <RunningNow
             lang={lang}
             live={snapshot.orchestrator.liveStatus}

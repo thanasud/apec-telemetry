@@ -38,6 +38,7 @@ export interface TelemetryClient {
   resetSettings: () => Promise<TelemetrySettings>;
   triggerCompact: (conversationId: string) => Promise<void>;
   openConversation: (conversationId: string) => void;
+  openExternal: (url: string) => void;
   subscribePush: (cb: (snap: TelemetrySnapshot) => void) => () => void;
   dispose: () => void;
 }
@@ -79,6 +80,9 @@ export async function createTelemetryClient(): Promise<TelemetryClient> {
       },
       openConversation(conversationId) {
         sc.ui?.toggleConversation(conversationId);
+      },
+      openExternal(url) {
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
       },
       subscribePush() {
         return () => {};
@@ -150,6 +154,14 @@ export async function createTelemetryClient(): Promise<TelemetryClient> {
         });
       },
       openConversation() {},
+      openExternal(url) {
+        if (!url) return;
+        try {
+          void app.openLink({ url }).catch(() => {});
+        } catch {
+          // ignore openLink errors
+        }
+      },
       subscribePush(cb) {
         listeners.add(cb);
         return () => listeners.delete(cb);
@@ -190,6 +202,9 @@ export async function createTelemetryClient(): Promise<TelemetryClient> {
     },
     async triggerCompact() {},
     openConversation() {},
+    openExternal(url) {
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    },
     subscribePush() {
       return () => {};
     },

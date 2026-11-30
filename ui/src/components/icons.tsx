@@ -136,3 +136,23 @@ export function ArrowUpRightIcon({ size = 12, ...rest }: IconProps) {
     </svg>
   );
 }
+
+export function CloseIcon({ size = 13, ...rest }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 14 14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{ flexShrink: 0 }}
+      {...rest}
+    >
+      <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" />
+    </svg>
+  );
+}

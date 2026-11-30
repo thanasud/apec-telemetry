@@ -63,6 +63,16 @@ const DICT = {
     mainAgent: 'Main Agent',
     loadingTelemetry: 'กำลังโหลด APEC Telemetry…',
 
+    // Update notice & settings (TH)
+    updateBadge: 'อัปเดต',
+    updateAvailable: 'มีเวอร์ชันใหม่: v{latest} (คุณใช้อยู่ v{current})',
+    updateWhatsNew: 'มีอะไรใหม่',
+    updateCopyCommand: 'คัดลอกคำสั่งอัปเดต',
+    updateCopied: 'คัดลอกแล้ว',
+    updateDismiss: 'ซ่อนแจ้งเตือนอัปเดต',
+    checkForUpdatesLabel: 'ตรวจสอบอัปเดตอัตโนมัติ',
+    checkForUpdatesHint: 'สอบถาม GitHub วันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ ไม่มีการส่งข้อมูลอื่นใด',
+
     // Top bar & Running now (v4)
     toggleLanguage: 'สลับภาษา',
     runningNowTitle: 'Running now',
@@ -237,6 +247,16 @@ const DICT = {
     noData: 'No local Antigravity sessions found',
     mainAgent: 'Main Agent',
     loadingTelemetry: 'Loading APEC Telemetry…',
+
+    // Update notice & settings (EN)
+    updateBadge: 'Update',
+    updateAvailable: 'Update available: v{latest} (you have v{current})',
+    updateWhatsNew: "What's new",
+    updateCopyCommand: 'Copy update command',
+    updateCopied: 'Copied',
+    updateDismiss: 'Dismiss update notice',
+    checkForUpdatesLabel: 'Check for updates',
+    checkForUpdatesHint: 'Asks GitHub once a day if a newer version exists. Nothing else is sent.',
 
     // Top bar & Running now (v4)
     toggleLanguage: 'Switch language',
