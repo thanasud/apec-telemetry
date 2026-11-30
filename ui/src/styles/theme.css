@@ -14,6 +14,7 @@
   --theme-solid-ink: #111111;
   --theme-popover-bg: #0f1114;
   --theme-popover-ink: #ece6d6;
+  --theme-shimmer: rgba(236, 230, 214, 0.14);
   --theme-phase-plan: #5aa9e6;
   --theme-phase-execute: #3fb27f;
   --theme-phase-review: #b08be8;
@@ -38,6 +39,7 @@
   --solid-ink: var(--theme-solid-ink);
   --popover-bg: var(--theme-popover-bg);
   --popover-ink: var(--theme-popover-ink);
+  --shimmer: var(--theme-shimmer);
 
   --phase-plan: var(--theme-phase-plan);
   --phase-execute: var(--theme-phase-execute);
@@ -68,6 +70,7 @@
     --theme-solid-ink: #ffffff;
     --theme-popover-bg: #181a1f;
     --theme-popover-ink: #f6f5f0;
+    --theme-shimmer: rgba(24, 26, 31, 0.1);
     --theme-phase-plan: #1864ab;
     --theme-phase-execute: #157347;
     --theme-phase-review: #6f42c1;
@@ -95,6 +98,7 @@
   --theme-solid-ink: #ffffff;
   --theme-popover-bg: #181a1f;
   --theme-popover-ink: #f6f5f0;
+  --theme-shimmer: rgba(24, 26, 31, 0.1);
   --theme-phase-plan: #1864ab;
   --theme-phase-execute: #157347;
   --theme-phase-review: #6f42c1;
@@ -121,6 +125,7 @@
   --theme-solid-ink: #111111;
   --theme-popover-bg: #0f1114;
   --theme-popover-ink: #ece6d6;
+  --theme-shimmer: rgba(236, 230, 214, 0.14);
   --theme-phase-plan: #5aa9e6;
   --theme-phase-execute: #3fb27f;
   --theme-phase-review: #b08be8;
@@ -407,78 +412,296 @@ h3 {
   gap: 8px;
 }
 
-.now-enter {
-  animation: nowSwitch 180ms ease-out;
-}
-
-@keyframes nowSwitch {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mascot-jaw,
-  .mascot-eyes,
-  .mascot.is-live .mascot-jaw,
-  .mascot.is-live .mascot-crumb,
-  .now-enter {
-    animation: none;
-  }
-}
-
 .relay {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
+  grid-template-columns: 22px minmax(0, 1fr);
   column-gap: 10px;
   margin-top: 10px;
 }
 
 .rail {
   position: relative;
+  min-height: 76px;
 }
 
 .rail-from {
   position: absolute;
-  left: 4px;
+  left: 6px;
   top: 4px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--from, var(--ink-2));
+  transition: opacity 0.4s ease;
+}
+
+.now-section.is-live .rail-from {
+  opacity: 0.6;
 }
 
 .rail-line {
   position: absolute;
-  left: 8px;
+  left: 10px;
   top: 16px;
-  bottom: 26px;
+  bottom: 22px;
   width: 2px;
-  background: var(--ink-2);
+  background: var(--hatch);
 }
 
-.rail-arrow {
+.now-section.is-live .rail-line {
+  background: repeating-linear-gradient(to bottom, var(--hatch) 0 4px, transparent 4px 8px);
+  animation: railMarch 0.6s linear infinite;
+}
+
+@keyframes railMarch {
+  to {
+    background-position: 0 8px;
+  }
+}
+
+.rail-track {
   position: absolute;
-  left: 4px;
+  left: 0;
+  right: 0;
+  top: 16px;
   bottom: 20px;
-  border: 5px solid transparent;
-  border-top: 6px solid var(--ink-2);
-  border-bottom: 0;
+  pointer-events: none;
+}
+
+.rail-tok {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  opacity: 0;
+}
+
+.rail-tok::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--ink);
+}
+
+.now-section.is-live .rail-tok {
+  animation: railTokFlow 1.5s cubic-bezier(0.55, 0, 0.75, 0.4) infinite;
+}
+
+.now-section.is-live .rail-tok::after {
+  animation: railTokScale 1.5s cubic-bezier(0.55, 0, 0.75, 0.4) infinite;
+  animation-delay: inherit;
+}
+
+.now-section.is-live .rail-tok.t2 {
+  animation-delay: 0.5s;
+}
+
+.now-section.is-live .rail-tok.t3 {
+  animation-delay: 1s;
+}
+
+@keyframes railTokFlow {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(88%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes railTokScale {
+  0% {
+    transform: scale(0.6);
+  }
+  15% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(0.3);
+  }
 }
 
 .rail-to {
   position: absolute;
-  left: 2px;
-  bottom: 3px;
-  width: 14px;
-  height: 14px;
+  left: 3px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--to, var(--ink));
+  transition: background-color 0.5s ease;
+}
+
+.now-section.is-live .rail-to {
+  animation: railGulp 0.5s ease-out infinite;
+}
+
+@keyframes railGulp {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+}
+
+.rail-ring {
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--to, var(--ink));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.now-section.is-live .rail-ring {
+  animation: railRipple 1.5s ease-out infinite;
+}
+
+@keyframes railRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.rail-trail {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(transparent, var(--to, var(--ink)));
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.rail-baton-wrap {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  bottom: 18px;
+  width: 10px;
+  pointer-events: none;
+}
+
+.rail-baton {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(var(--from, var(--ink-2)), var(--to, var(--ink)));
+  opacity: 0;
+}
+
+.now-section.is-handoff .rail-baton-wrap {
+  animation: railBatonMove 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.now-section.is-handoff .rail-baton {
+  animation: railBatonSpin 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.now-section.is-handoff .rail-trail {
+  animation: railTrail 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.now-section.is-handoff .rail-to {
+  animation: railCatch 0.45s 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.now-section.is-handoff .relay-model {
+  animation: relayModelSlide 0.5s 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes railBatonMove {
+  0% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(80%);
+  }
+  100% {
+    transform: translateY(90%);
+  }
+}
+
+@keyframes railBatonSpin {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(200deg);
+  }
+}
+
+@keyframes railTrail {
+  0% {
+    opacity: 0.9;
+    transform: scaleY(0);
+  }
+  80% {
+    opacity: 0.9;
+    transform: scaleY(0.93);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes railCatch {
+  0% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes relayModelSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .relay-body {
@@ -552,6 +775,31 @@ h3 {
 
 .fact-muted {
   color: var(--ink-2);
+}
+
+.doing {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-right: 2px;
+  vertical-align: bottom;
+}
+
+.now-section.is-live .doing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--shimmer), transparent);
+  transform: translateX(-100%);
+  animation: doingShimmer 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes doingShimmer {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 /* Context section */
@@ -1257,4 +1505,28 @@ h3 {
   color: var(--ink);
   user-select: all;
   overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-jaw,
+  .mascot-eyes,
+  .mascot.is-live .mascot-jaw,
+  .mascot.is-live .mascot-crumb,
+  .now-section.is-live .rail-line,
+  .now-section.is-live .rail-tok,
+  .now-section.is-live .rail-tok::after,
+  .now-section.is-live .rail-to,
+  .now-section.is-live .rail-ring,
+  .now-section.is-handoff .rail-baton-wrap,
+  .now-section.is-handoff .rail-baton,
+  .now-section.is-handoff .rail-trail,
+  .now-section.is-handoff .rail-to,
+  .now-section.is-handoff .relay-model,
+  .now-section.is-live .doing::after {
+    animation: none;
+  }
+
+  .now-section.is-live .rail-line {
+    background: var(--hatch);
+  }
 }

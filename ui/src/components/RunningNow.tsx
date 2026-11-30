@@ -12,7 +12,7 @@ interface RunningNowProps {
   isRunning: boolean;
 }
 
-function phaseCssVar(phase: Phase): string {
+export function phaseCssVar(phase: Phase): string {
   switch (phase) {
     case 'plan':
       return 'var(--phase-plan)';
@@ -23,6 +23,17 @@ function phaseCssVar(phase: Phase): string {
     default:
       return 'var(--phase-direct)';
   }
+}
+
+function formatLiveElapsed(updatedAtMs: number, nowMs: number): string {
+  const totalSec = Math.max(0, Math.floor((nowMs - updatedAtMs) / 1000));
+  if (totalSec < 60) return `${totalSec}s`;
+  const min = Math.floor(totalSec / 60);
+  const remSec = totalSec % 60;
+  if (min < 60) return `${min}m ${String(remSec).padStart(2, '0')}s`;
+  const hr = Math.floor(min / 60);
+  const remMin = min % 60;
+  return `${hr}h ${String(remMin).padStart(2, '0')}m`;
 }
 
 function afterPhaseText(lang: LanguageCode, phase: Phase): string {
@@ -52,15 +63,35 @@ function phasePhraseText(lang: LanguageCode, phase: Phase): string {
 }
 
 export function RunningNow({ lang, live, isRunning }: RunningNowProps) {
-  const prevModelRef = useRef<string>(live.activeModel);
-  const [animSeq, setAnimSeq] = useState(0);
+  const prevRelayRef = useRef<{ model: string; phase: Phase } | null>(null);
+  const [handoffSeq, setHandoffSeq] = useState(0);
+  const [isHandoff, setIsHandoff] = useState(false);
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
-    if (prevModelRef.current && prevModelRef.current !== live.activeModel) {
-      setAnimSeq((n) => n + 1);
+    const prev = prevRelayRef.current;
+    prevRelayRef.current = { model: live.activeModel, phase: live.activePhase };
+    if (!prev) return;
+    if (prev.model !== live.activeModel || prev.phase !== live.activePhase) {
+      setHandoffSeq((n) => n + 1);
+      setIsHandoff(true);
     }
-    prevModelRef.current = live.activeModel;
-  }, [live.activeModel]);
+  }, [live.activeModel, live.activePhase]);
+
+  useEffect(() => {
+    if (!isHandoff) return;
+    const id = window.setTimeout(() => setIsHandoff(false), 1400);
+    return () => window.clearTimeout(id);
+  }, [isHandoff, handoffSeq]);
+
+  useEffect(() => {
+    if (!isRunning || live.updatedAtMs <= 0) return;
+    setNowMs(Date.now());
+    const id = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [isRunning, live.updatedAtMs]);
 
   const isEmpty =
     live.handoffFrom === null &&
@@ -107,19 +138,37 @@ export function RunningNow({ lang, live, isRunning }: RunningNowProps) {
     ? live.currentActivity || tr(lang, 'thinkingNow')
     : tr(lang, 'waitingForYou');
 
+  const showTimer = isRunning && live.updatedAtMs > 0;
+  const sectionClass = [
+    'now-section',
+    isRunning ? 'is-live' : '',
+    isHandoff ? 'is-handoff' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <section className="now-section" style={railVars}>
+    <section className={sectionClass} style={railVars}>
       <div className="now-head">
         <h2 className="cap">{tr(lang, isRunning ? 'runningNowTitle' : 'lastRanTitle')}</h2>
       </div>
 
-      <div key={animSeq} className={animSeq > 0 ? 'now-enter' : undefined}>
+      <div key={handoffSeq}>
         <div className="relay">
           <div className="rail" aria-hidden="true">
             <i className="rail-from" />
             <i className="rail-line" />
-            <i className="rail-arrow" />
+            <div className="rail-track">
+              <i className="rail-trail" />
+              <i className="rail-tok" />
+              <i className="rail-tok t2" />
+              <i className="rail-tok t3" />
+            </div>
+            <i className="rail-ring" />
             <i className="rail-to" />
+            <div className="rail-baton-wrap">
+              <i className="rail-baton" />
+            </div>
           </div>
 
           <div className="relay-body">
@@ -167,8 +216,13 @@ export function RunningNow({ lang, live, isRunning }: RunningNowProps) {
 
           <span className="cap">{tr(lang, 'doingLabel')}</span>
           <span className="fact-val">
-            <strong>{doingPrimary}</strong>
-            {doingNote ? <span className="fact-muted num"> · {doingNote}</span> : null}
+            <span className="doing">
+              <strong>{doingPrimary}</strong>
+              {doingNote ? <span className="fact-muted num"> · {doingNote}</span> : null}
+              {showTimer ? (
+                <span className="fact-muted num"> · {formatLiveElapsed(live.updatedAtMs, nowMs)}</span>
+              ) : null}
+            </span>
           </span>
         </div>
       </div>
