@@ -48,6 +48,7 @@ export function resolveApecPaths(env = process.env, home = homedir()) {
     settingsFile: join(pluginDataDir, 'settings.json'),
     liveStateFile: join(pluginDataDir, 'live-state.json'),
     quotaHistoryFile: join(pluginDataDir, 'quota-history.json'),
+    updateCheckFile: join(pluginDataDir, 'update-check.json'),
   };
 }
 

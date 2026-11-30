@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    env:
+      APEC_DISABLE_UPDATE_CHECK: "1"
     strategy:
       matrix:
         node-version:

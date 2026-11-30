@@ -63,6 +63,7 @@ const TOOLS = [
         autoFollowActive: { type: 'boolean' },
         quotaDisplayMode: { type: 'string', enum: ['remaining', 'used'] },
         language: { type: 'string', enum: ['th', 'en'] },
+        checkForUpdates: { type: 'boolean' },
         reset: { type: 'boolean' },
       },
       additionalProperties: false,

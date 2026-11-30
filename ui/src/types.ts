@@ -9,6 +9,7 @@ export interface TelemetrySettings {
   autoFollowActive: boolean;
   quotaDisplayMode: QuotaDisplayMode;
   language: LanguageCode;
+  checkForUpdates: boolean;
 }
 
 export type AlertLevel = 'ok' | 'warn' | 'danger';
@@ -235,6 +236,14 @@ export interface SessionSummary {
   rereadState: 'ok' | 'warn';
 }
 
+export interface UpdateStatus {
+  available: boolean;
+  current: string;
+  latest: string | null;
+  url: string | null;
+  checkedAt: number | null;
+}
+
 export interface TelemetrySnapshot {
   revision: number;
   timestamp: number;
@@ -253,4 +262,5 @@ export interface TelemetrySnapshot {
   orchestrator: OrchestratorTelemetry;
   context: ContextTelemetry;
   settings: TelemetrySettings;
+  update: UpdateStatus | null;
 }

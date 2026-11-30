@@ -13,7 +13,11 @@ const SERVER_PATH = resolve(PLUGIN_DIR, 'mcp/server.mjs');
 function sendRpcSession(requests, serverPath = SERVER_PATH) {
   return new Promise((resolvePromise, reject) => {
     const child = spawn('node', [serverPath], {
-      env: { ...process.env, ANTIGRAVITY_LS_ADDRESS: 'test.invalid' },
+      env: {
+        ...process.env,
+        ANTIGRAVITY_LS_ADDRESS: 'test.invalid',
+        APEC_DISABLE_UPDATE_CHECK: '1',
+      },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     const responses = [];
@@ -71,6 +75,7 @@ test('MCP server exposes initialize, tools/list with app-only visibility, resour
   const snap = byId[5].result.structuredContent;
   assert.ok(snap.orchestrator);
   assert.ok(snap.context);
+  assert.ok('update' in snap);
   assert.equal(typeof snap.session?.switches, 'number');
   assert.equal(typeof snap.session?.rereadUsd, 'number');
   assert.ok(snap.session?.rereadState === 'ok' || snap.session?.rereadState === 'warn');
@@ -85,6 +90,8 @@ test('MCP server exposes initialize, tools/list with app-only visibility, resour
 });
 
 test('telemetry service wires quota states, forecast, session rereadState, and subagent parentTitle', async () => {
+  const prevDisableUpdate = process.env.APEC_DISABLE_UPDATE_CHECK;
+  process.env.APEC_DISABLE_UPDATE_CHECK = '1';
   const dir = mkdtempSync(join(tmpdir(), 'apec-svc-'));
   try {
     const paths = resolveApecPaths({ ANTIGRAVITY_GEMINI_DIR: dir, APEC_PLUGIN_DATA: join(dir, 'data') });
@@ -204,6 +211,11 @@ test('telemetry service wires quota states, forecast, session rereadState, and s
       service.close();
     }
   } finally {
+    if (prevDisableUpdate === undefined) {
+      delete process.env.APEC_DISABLE_UPDATE_CHECK;
+    } else {
+      process.env.APEC_DISABLE_UPDATE_CHECK = prevDisableUpdate;
+    }
     rmSync(dir, { recursive: true, force: true });
   }
 });

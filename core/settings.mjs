@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   autoFollowActive: true,
   quotaDisplayMode: 'remaining',
   language: 'en',
+  checkForUpdates: true,
 });
 
 function clampPct(val, fallback) {
@@ -42,6 +43,10 @@ export function normalizeSettings(input = {}) {
     language: SUPPORTED_LANGUAGES.includes(src.language)
       ? src.language
       : DEFAULT_SETTINGS.language,
+    checkForUpdates:
+      typeof src.checkForUpdates === 'boolean'
+        ? src.checkForUpdates
+        : DEFAULT_SETTINGS.checkForUpdates,
   };
 }
 

@@ -1,6 +1,6 @@
 import { existsSync, watch } from 'node:fs';
 import { join } from 'node:path';
-import { readJsonSafe, resolveApecPaths } from './paths.mjs';
+import { PLUGIN_ROOT, readJsonSafe, resolveApecPaths } from './paths.mjs';
 import { loadSettings, resetSettings, saveSettings } from './settings.mjs';
 import { createLsClient } from './ls-client.mjs';
 import { createQuotaCollector } from './quota-collector.mjs';
@@ -10,12 +10,14 @@ import { buildContextBreakdown, scanDeferredResources } from './context-inspecto
 import { quotaWindowState, rereadCostState } from './alerts.mjs';
 import { forecastQuotaRunOut } from './forecast.mjs';
 import { createQuotaHistory } from './quota-history.mjs';
+import { createUpdateChecker } from './update-check.mjs';
 
 export function createTelemetryService(options = {}) {
   const paths = options.paths || resolveApecPaths();
   const lsClient = options.lsClient || createLsClient({ daemonDir: paths.daemonDir });
   const fetchQuotas = createQuotaCollector(lsClient);
   const quotaHistory = createQuotaHistory(paths.quotaHistoryFile);
+  const pluginMeta = readJsonSafe(join(PLUGIN_ROOT, 'plugin.json'), null);
 
   let revision = 1;
   const waiters = new Set();
@@ -31,6 +33,12 @@ export function createTelemetryService(options = {}) {
     }
     waiters.clear();
   }
+
+  const updateChecker = createUpdateChecker({
+    currentVersion: pluginMeta?.version || '0.0.0',
+    cacheFile: paths.updateCheckFile,
+    onChange: bumpRevision,
+  });
 
   function scheduleBump() {
     if (debounceTimer) clearTimeout(debounceTimer);
@@ -109,6 +117,9 @@ export function createTelemetryService(options = {}) {
   } = {}) {
     ensureLiveStateWatcher();
     const settings = loadSettings(paths.pluginDataDir);
+    const updateCheckEnabled =
+      Boolean(settings.checkForUpdates) && process.env.APEC_DISABLE_UPDATE_CHECK !== '1';
+    void updateChecker.refreshIfDue(updateCheckEnabled);
     const liveStore = readJsonSafe(paths.liveStateFile, { conversations: {} });
     const localTranscripts = listLocalTranscripts(paths.brainDir);
 
@@ -309,6 +320,7 @@ export function createTelemetryService(options = {}) {
       orchestrator,
       context,
       settings,
+      update: updateCheckEnabled ? updateChecker.status() : null,
     };
   }
 
