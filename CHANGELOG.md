@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Live motion (chewing mascot, baton relay with flowing tokens and handoff animation, working line with shimmer and timer, context cursor), respects reduced motion.
+
 ## [0.1.2] - 2026-11-30
 
 ### Added
