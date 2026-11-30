@@ -16,12 +16,18 @@
 **APEC Telemetry** is a live Side Panel for [Google Antigravity](https://antigravity.google) agent sessions. It answers the two questions you have mid-session, at a glance: **which model is running right now** (and who handed it the work), and **how full is the context window**. It also shows quota pools, subagents, and the full handoff history, using only Antigravity's official plugin APIs. It is fully local and adds **zero tokens** to your conversation.
 
 <p align="center">
+  <img src="docs/images/panel-live.gif" alt="Animated APEC Telemetry panel: tokens flow down the relay line into the running model, a baton spins down when Gemini 4 Neon hands the work to Gemini 4 Hydrogen and back, and the token-muncher mascot chews. Example data." width="420">
+  <br>
+  <sub>While a model works: tokens flow to the running model, a baton passes on every handoff, and the mascot keeps chewing.</sub>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
     <img src="docs/images/panel-light.png" alt="The APEC Telemetry Side Panel near its limits: Running now relay, a red context grid with Compact now, three subagents, and a red Gemini 5h quota bar. Example data." width="420">
   </picture>
   <br>
-  <sub>Example data showing near-limit states. Your panel follows the Antigravity theme.</sub>
+  <sub>The full panel near its limits. Example data; your panel follows the Antigravity theme.</sub>
 </p>
 
 ## What you see
