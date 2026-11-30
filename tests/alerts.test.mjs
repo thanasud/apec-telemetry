@@ -9,6 +9,8 @@ import {
   contextState,
   rereadCostState,
   agentState,
+  LIVE_STALE_MS,
+  isLiveFresh,
 } from '../core/alerts.mjs';
 
 test('alert constants match spec thresholds', () => {
@@ -38,6 +40,15 @@ test('rereadCostState', () => {
   assert.equal(rereadCostState(7.53, 18.29), 'ok');
   assert.equal(rereadCostState(9.2, 18.29), 'warn');
   assert.equal(rereadCostState(1, 0), 'ok');
+});
+
+test('isLiveFresh drops a running flag after 30 minutes of silence', () => {
+  const now = 1_796_000_000_000;
+  assert.equal(isLiveFresh(true, now - (LIVE_STALE_MS - 1), now), true);
+  assert.equal(isLiveFresh(true, now - LIVE_STALE_MS, now), false);
+  assert.equal(isLiveFresh(true, now - 35 * 3600_000, now), false); // a session that ended without a Stop hook
+  assert.equal(isLiveFresh(false, now, now), false);
+  assert.equal(isLiveFresh(true, 0, now), true); // no timestamp to judge by: trust the flag
 });
 
 test('agentState', () => {

@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Live motion (chewing mascot, baton relay with flowing tokens and handoff animation, working line with shimmer and timer, context cursor), respects reduced motion.
 
+### Fixed
+- A session that ended without a Stop hook no longer stays LIVE forever: after 30 minutes with no hook events it shows as idle, unless the Language Server still reports it running.
+
 ## [0.1.2] - 2026-11-30
 
 ### Added

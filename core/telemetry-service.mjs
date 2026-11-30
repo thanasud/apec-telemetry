@@ -7,7 +7,7 @@ import { createQuotaCollector } from './quota-collector.mjs';
 import { listLocalTranscripts, mergeTrajectoryData, parseTranscriptFile } from './transcript-analyzer.mjs';
 import { analyzeOrchestrator } from './orchestrator-tracker.mjs';
 import { buildContextBreakdown, scanDeferredResources } from './context-inspector.mjs';
-import { quotaWindowState, rereadCostState } from './alerts.mjs';
+import { isLiveFresh, quotaWindowState, rereadCostState } from './alerts.mjs';
 import { forecastQuotaRunOut } from './forecast.mjs';
 import { createQuotaHistory } from './quota-history.mjs';
 import { createUpdateChecker } from './update-check.mjs';
@@ -164,7 +164,10 @@ export function createTelemetryService(options = {}) {
         conversationId: item.conversationId,
         transcriptPath: item.transcriptPath,
         title: lsSum?.annotations?.title || lsSum?.summary || '',
-        isRunning: Boolean(liveInfo?.isRunning || lsSum?.status === 'CASCADE_RUN_STATUS_RUNNING'),
+        isRunning: Boolean(
+          isLiveFresh(liveInfo?.isRunning, liveInfo?.updatedAtMs, nowMs) ||
+            lsSum?.status === 'CASCADE_RUN_STATUS_RUNNING'
+        ),
         updatedAtMs: Math.max(item.mtimeMs, liveInfo?.updatedAtMs || 0),
         parentConversationId: String(lsSum?.trajectoryMetadata?.parentConversationId || '').toLowerCase(),
       });
@@ -237,7 +240,7 @@ export function createTelemetryService(options = {}) {
             typeName: ref.typeName,
             activeModel: subOrch.liveStatus.activeModel,
             activeEffort: subOrch.liveStatus.activeEffort,
-            isRunning: Boolean(subLive?.isRunning),
+            isRunning: isLiveFresh(subLive?.isRunning, subLive?.updatedAtMs, nowMs),
             lastActivityMs: subLive?.updatedAtMs ?? null,
             contextUsedPct: subCtx.usedPct,
             totalTokens: subOrch.metrics.totalTokens,
@@ -277,6 +280,9 @@ export function createTelemetryService(options = {}) {
         deferredResources,
         settings,
       });
+
+      // The Language Server's own RUNNING status also counts (covers long tool steps with no hook events).
+      orchestrator.liveStatus.isRunning = orchestrator.liveStatus.isRunning || Boolean(targetMeta?.isRunning);
 
       activeConversation = {
         conversationId: targetCid,

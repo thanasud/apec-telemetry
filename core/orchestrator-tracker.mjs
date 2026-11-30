@@ -1,5 +1,5 @@
 import { computeCostUsd, parseModelIdentity } from './model-parser.mjs';
-import { agentState } from './alerts.mjs';
+import { agentState, isLiveFresh } from './alerts.mjs';
 
 // Plan text arrives JSON-escaped and in markdown; reduce it to plain readable words.
 function cleanNoteText(raw) {
@@ -498,7 +498,7 @@ export function analyzeOrchestrator(steps = [], options = {}) {
       ? parseModelIdentity(execConfigModel, { dynamicModels }).displayName
       : null,
     liveStatus: {
-      isRunning: Boolean(liveState?.isRunning),
+      isRunning: isLiveFresh(liveState?.isRunning, liveState?.updatedAtMs, nowMs),
       activeModel: liveIdent?.baseModel || 'Waiting for model…',
       activeEffort: liveIdent?.effortLabel || 'Default',
       activeDisplayName: liveIdent?.displayName || 'Waiting…',

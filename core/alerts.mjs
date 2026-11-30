@@ -47,3 +47,13 @@ export function agentState(agent, nowMs = Date.now()) {
   if (last == null || !Number.isFinite(last)) return 'running';
   return nowMs - last >= STALL_MS ? 'stalled' : 'running';
 }
+
+// A session that ends without a Stop hook leaves isRunning=true forever; after 30 min of silence it is not live.
+export const LIVE_STALE_MS = 30 * 60 * 1000;
+
+export function isLiveFresh(isRunning, updatedAtMs, nowMs = Date.now()) {
+  if (!isRunning) return false;
+  const t = Number(updatedAtMs);
+  if (!Number.isFinite(t) || t <= 0) return true;
+  return nowMs - t < LIVE_STALE_MS;
+}
