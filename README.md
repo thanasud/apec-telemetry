@@ -41,6 +41,29 @@ Amber means "getting close" and red means "act now", for quota, context and swit
 Requires the Antigravity app with the `agy` CLI.
 
 ```bash
+agy plugin install https://github.com/thanasud/apec-telemetry
+```
+
+Then in Antigravity:
+
+- Open **Plugins → APEC Telemetry** in the side pane for the live panel, or from the left sidebar for the full-page view.
+- Or type `/telemetry` in chat.
+
+### Updating
+
+The panel shows a notice when a new release is out. Update by running the same install command:
+
+```bash
+agy plugin install https://github.com/thanasud/apec-telemetry
+```
+
+Antigravity may also update it for you automatically.
+
+### From source
+
+For contributors who want to run or modify a local checkout:
+
+```bash
 git clone https://github.com/thanasud/apec-telemetry.git
 cd apec-telemetry
 agy plugin validate --strict .
@@ -48,11 +71,6 @@ agy plugin install .
 ```
 
 The UI is pre-built in `dist/index.html`, so no `npm install` is needed to run the plugin. After changing the UI, `./scripts/install-local.sh` rebuilds, validates and reinstalls in one go (run `npm ci` first).
-
-Then in Antigravity:
-
-- Open **Plugins → APEC Telemetry** in the side pane for the live panel, or from the left sidebar for the full-page view.
-- Or type `/telemetry` in chat.
 
 ## Compatibility and known limitations
 
@@ -75,7 +93,7 @@ Known limitations:
 
 ## Privacy and the zero-token promise
 
-- **Local only.** It reads Antigravity's local transcripts, the local Language Server's quota RPCs, and local MCP and skill definitions. Nothing is sent anywhere: no analytics, no network calls.
+- **Local only.** It reads Antigravity's local transcripts, the local Language Server's quota RPCs, and local MCP and skill definitions. No analytics are collected; the only network call is a once-a-day version check to GitHub's public releases API, which you can turn off in Settings.
 - **No tokens.** The panel runs beside the chat as a sidecar. The tools the UI calls for itself are hidden from the model (`visibility: ["app"]`).
 - **Inline chat banner:** a per-step banner inside the chat is built but **locked off**. Antigravity 1.5.18 drops `metadata.user_markdown`, so it waits for a host fix.
 

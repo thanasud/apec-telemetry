@@ -18,8 +18,8 @@ npm ci
 ## Development Scripts
 
 - `npm run build` — Type-checks (`tsc --noEmit`) and bundles `ui/` into the self-contained single-file `dist/index.html`.
-- `npm test` — Runs the `node:test` unit and integration suite (`tests/*.test.mjs`).
-- `npm run dev:server` — Starts the standalone preview server on port `4319` (`http://127.0.0.1:4319`).
+- `npm test` — Runs the `node:test` unit and integration suite (`tests/*.test.mjs`). Set `APEC_DISABLE_UPDATE_CHECK=1` to disable the daily GitHub Releases version check during tests or local development.
+- `npm run dev:server` — Starts the standalone preview server on port `4319` (`http://127.0.0.1:4319`; set `APEC_DISABLE_UPDATE_CHECK=1` to run completely offline).
 - `agy plugin validate --strict .` — Validates the Antigravity plugin layout, manifest, hooks, MCP config, and sidecar definition.
 
 > **Important:** `dist/index.html` is the shipped plugin runtime and must be kept up to date and committed whenever `ui/` changes.

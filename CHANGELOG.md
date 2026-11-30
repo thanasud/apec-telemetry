@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- In-panel update notice when a newer GitHub release is available, with a release-notes link, one-click copy of the update command (`agy plugin install https://github.com/thanasud/apec-telemetry`), per-version dismissal, and a daily check toggle in Settings.
+- Direct install from the GitHub repository URL (`agy plugin install https://github.com/thanasud/apec-telemetry`).
+
 ### Changed
 - English is now the default language for new installs. A language you already picked is kept; switch any time with the EN/TH button.
 - README: Windows confirmed working (fresh install of 0.1.1).
+- Privacy section updated to disclose the once-a-day GitHub Releases version check (enabled by default, toggleable in Settings).
 
 ## [0.1.1] - 2026-11-29
 
