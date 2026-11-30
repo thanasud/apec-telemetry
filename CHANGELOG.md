@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Direct install from the GitHub repository URL (`agy plugin install https://github.com/thanasud/apec-telemetry`).
 
 ### Changed
+- Metrics & cost (session cost, cache hit, speed, thinking share, per-model work split) moved from History onto the main panel, under Quota.
 - English is now the default language for new installs. A language you already picked is kept; switch any time with the EN/TH button.
 - README: Windows confirmed working (fresh install of 0.1.1).
 - Privacy section updated to disclose the once-a-day GitHub Releases version check (enabled by default, toggleable in Settings).

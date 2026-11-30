@@ -7,6 +7,7 @@ import { RunningNow } from './components/RunningNow';
 import { ContextSection } from './components/ContextSection';
 import { AgentsSection } from './components/AgentsSection';
 import { QuotaSection } from './components/QuotaSection';
+import { MetricsSection } from './components/MetricsSection';
 import { HistoryView } from './components/HistoryView';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { UpdateNotice } from './components/UpdateNotice';
@@ -208,6 +209,8 @@ export function App() {
             lsConnected={snapshot.lsConnected}
             onOpenHistory={() => setView('history')}
           />
+
+          {activeCid && <MetricsSection lang={lang} orchestrator={snapshot.orchestrator} />}
         </>
       )}
     </main>

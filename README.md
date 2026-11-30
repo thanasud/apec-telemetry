@@ -32,7 +32,8 @@
 | **Context** | A 128-cell grid of what fills the window (messages, skills, tools, prompt and rules, agents, MCP), measured against the real budget **until autocompact**, plus a forecast ("autocompact in ~N replies") and a **Compact now** button when it gets tight. |
 | **Agents working** | Subagents and swarm workers with their model, task, and status: running, no reply, done. Only shown while agents exist. |
 | **Quota** | 5-hour and weekly bars for each pool, reset times, and a "runs out in ~X" forecast for the 5-hour window. |
-| **History** | Every plan → execute handoff (newest first), cost, speed, cache hit, the cold-cache tax of switching models, and deferred MCP tools. |
+| **Metrics & cost** | Session cost, cache hit, speed (tokens/s, time to first token), thinking share, and calls and cost per model and effort. |
+| **History** | Every plan → execute handoff (newest first), the cold-cache tax of switching models, subagent details, and deferred MCP tools. |
 
 Amber means "getting close" and red means "act now", for quota, context and switching cost alike. Phase colours (Plan blue, Execute green, Review purple) never use those two colours. The UI comes in English and Thai, light and dark.
 

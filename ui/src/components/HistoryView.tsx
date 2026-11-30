@@ -122,7 +122,7 @@ export function HistoryView({
   onInspectAgent,
   onOpenChat,
 }: HistoryViewProps) {
-  const { metrics, coldCacheTax, modelSplit, phases, subagents } = orchestrator;
+  const { coldCacheTax, phases, subagents } = orchestrator;
 
   return (
     <div>
@@ -133,94 +133,6 @@ export function HistoryView({
         </button>
         <h2 className="cap">{tr(lang, 'historyTitle')}</h2>
       </div>
-
-      {/* Metrics & Cost */}
-      <section className="section">
-        <div className="section-head">
-          <h3 className="cap">{tr(lang, 'sessionMetricsTitle')}</h3>
-          <span className="cap num">{orchestrator.selectedLabel}</span>
-        </div>
-
-        <div className="kv-grid">
-          <div className="kv-item">
-            <span className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {tr(lang, 'estCost')}
-              <InfoTip text={tr(lang, 'tipEstCost')}>
-                <InfoIcon size={11} />
-              </InfoTip>
-            </span>
-            <span className="kv-val num">{formatCostUsd(metrics.totalCostUsd)}</span>
-          </div>
-
-          <div className="kv-item">
-            <span className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {tr(lang, 'cacheHit')}
-              <InfoTip text={tr(lang, 'tipCacheHit')}>
-                <InfoIcon size={11} />
-              </InfoTip>
-            </span>
-            <span className="kv-val num">{metrics.sessionCacheHitPct}%</span>
-          </div>
-
-          <div className="kv-item">
-            <span className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {tr(lang, 'avgTps')}
-              <InfoTip text={tr(lang, 'tipAvgTps')}>
-                <InfoIcon size={11} />
-              </InfoTip>
-            </span>
-            <span className="kv-val num">
-              {metrics.avgTokPerSec ? `${metrics.avgTokPerSec} t/s` : '—'}
-            </span>
-          </div>
-
-          <div className="kv-item">
-            <span className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {tr(lang, 'avgTtft')}
-              <InfoTip text={tr(lang, 'tipAvgTtft')}>
-                <InfoIcon size={11} />
-              </InfoTip>
-            </span>
-            <span className="kv-val num">
-              {metrics.avgTtftSec !== null ? `${metrics.avgTtftSec}s` : '—'}
-            </span>
-          </div>
-
-          <div className="kv-item">
-            <span className="cap" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              {tr(lang, 'thinkingRatio')}
-              <InfoTip text={tr(lang, 'tipThinkingRatio')}>
-                <InfoIcon size={11} />
-              </InfoTip>
-            </span>
-            <span className="kv-val num">
-              {metrics.thinkingRatioPct}% ({formatTokens(metrics.thinkingTokens)})
-            </span>
-          </div>
-
-          <div className="kv-item">
-            <span className="cap">{tr(lang, 'workSplit')}</span>
-            <span className="kv-val num">
-              {metrics.totalCalls} {tr(lang, 'callsWord')} · {formatTokens(metrics.totalTokens)}
-            </span>
-          </div>
-        </div>
-
-        {modelSplit.length > 0 && (
-          <div style={{ marginTop: 8 }}>
-            {modelSplit.map((m) => (
-              <div key={`${m.model}-${m.effort}`} className="table-row">
-                <span className="table-row-main">
-                  <strong>{m.model}</strong> · {m.effortLabel}
-                </span>
-                <span className="table-row-right num">
-                  {m.calls}× ({m.callSharePct}%) · {formatCostUsd(m.costUsd)}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
 
       {/* Handoff timeline */}
       <section className="section">
