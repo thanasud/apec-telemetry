@@ -248,6 +248,9 @@ h3 {
 }
 
 .top-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-stretch: 75%;
   font-weight: 800;
   font-size: 13px;
@@ -255,6 +258,71 @@ h3 {
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
+}
+
+.mascot {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.mascot-jaw {
+  transform-box: view-box;
+  transform-origin: 64px 72px;
+  animation: mascotChew 1.3s ease-in-out infinite alternate;
+}
+
+.mascot-eyes {
+  transform-box: view-box;
+  transform-origin: 64px 54px;
+  animation: mascotBlink 4.5s infinite;
+}
+
+.mascot-crumb {
+  opacity: 0;
+}
+
+@keyframes mascotChew {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.4);
+  }
+}
+
+@keyframes mascotBlink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes mascotCrumb {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(10px, 14px) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+.mascot.is-live .mascot-jaw {
+  animation-duration: 0.45s;
+}
+
+.mascot.is-live .mascot-crumb {
+  animation: mascotCrumb 0.9s ease-out infinite;
+}
+
+.mascot.is-live .mascot-crumb.c2 {
+  animation-delay: 0.45s;
 }
 
 .top-right {
@@ -355,6 +423,10 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mascot-jaw,
+  .mascot-eyes,
+  .mascot.is-live .mascot-jaw,
+  .mascot.is-live .mascot-crumb,
   .now-enter {
     animation: none;
   }
