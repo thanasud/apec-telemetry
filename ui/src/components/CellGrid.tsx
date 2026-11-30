@@ -9,6 +9,8 @@ interface CellGridProps {
   autocompactBufferTokens: number;
   groupLabels: Record<ContextGroupKey, string>;
   bufferLabel: string;
+  isLive?: boolean;
+  phaseColor?: string;
 }
 
 interface AllocatedGroup {
@@ -110,6 +112,8 @@ export function CellGrid({
   autocompactBufferTokens,
   groupLabels,
   bufferLabel,
+  isLive = false,
+  phaseColor,
 }: CellGridProps) {
   const { filled, freeCells, bufferCells } = allocateCells(
     groups,
@@ -131,7 +135,12 @@ export function CellGrid({
   }
 
   for (let i = 0; i < freeCells; i++) {
-    cells.push({ key: `free-${i}` });
+    const isCursor = isLive && i === 0;
+    cells.push({
+      key: `free-${i}`,
+      className: isCursor ? 'is-cursor' : undefined,
+      colorVar: isCursor ? phaseColor || 'var(--phase-direct)' : undefined,
+    });
   }
 
   for (let i = 0; i < bufferCells; i++) {

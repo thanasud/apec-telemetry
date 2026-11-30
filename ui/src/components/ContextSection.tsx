@@ -32,6 +32,8 @@ interface ContextSectionProps {
   inspectedAgentId?: string;
   onBackToMain?: () => void;
   hasConversation?: boolean;
+  isLive?: boolean;
+  phaseColor?: string;
 }
 
 export function ContextSection({
@@ -42,6 +44,8 @@ export function ContextSection({
   inspectedAgentId = 'main',
   onBackToMain,
   hasConversation = true,
+  isLive = false,
+  phaseColor,
 }: ContextSectionProps) {
   const [top5Open, setTop5Open] = useState<boolean>(readTop5InitialState);
 
@@ -122,6 +126,8 @@ export function ContextSection({
             autocompactBufferTokens={data.autocompactBufferTokens}
             groupLabels={groupLabels}
             bufferLabel={tr(lang, 'autocompactBuffer')}
+            isLive={isLive}
+            phaseColor={phaseColor}
           />
 
           <div className="ctx-legend">

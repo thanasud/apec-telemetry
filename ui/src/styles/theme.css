@@ -872,6 +872,22 @@ h3 {
   background: repeating-linear-gradient(135deg, var(--danger) 0 2px, var(--empty) 2px 5px);
 }
 
+.cell-grid i.is-cursor {
+  animation: cellCursor 1s steps(1, end) infinite;
+}
+
+@keyframes cellCursor {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 .ctx-legend {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
@@ -1522,7 +1538,8 @@ h3 {
   .now-section.is-handoff .rail-trail,
   .now-section.is-handoff .rail-to,
   .now-section.is-handoff .relay-model,
-  .now-section.is-live .doing::after {
+  .now-section.is-live .doing::after,
+  .cell-grid i.is-cursor {
     animation: none;
   }
 

@@ -3,7 +3,7 @@ import { createTelemetryClient, type TelemetryClient } from './lib/transport';
 import type { TelemetrySettings, TelemetrySnapshot } from './types';
 import { tr } from './i18n';
 import { TopBar } from './components/TopBar';
-import { RunningNow } from './components/RunningNow';
+import { phaseCssVar, RunningNow } from './components/RunningNow';
 import { ContextSection } from './components/ContextSection';
 import { AgentsSection } from './components/AgentsSection';
 import { QuotaSection } from './components/QuotaSection';
@@ -179,6 +179,8 @@ export function App() {
             canSendCompact={Boolean(client?.canSendCompact)}
             inspectedAgentId={inspectedAgentId}
             hasConversation={Boolean(snapshot.activeConversation)}
+            isLive={Boolean(snapshot.activeConversation?.isRunning)}
+            phaseColor={phaseCssVar(snapshot.orchestrator.liveStatus.activePhase)}
             onCompact={() => {
               if (client && activeCid) void client.triggerCompact(activeCid);
             }}
