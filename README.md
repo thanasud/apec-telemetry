@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml"><img src="https://github.com/thanasud/apec-telemetry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/version-0.1.3-ece6d6?labelColor=15171b" alt="Version 0.1.3">
+  <img src="https://img.shields.io/badge/version-0.1.4-ece6d6?labelColor=15171b" alt="Version 0.1.4">
   <img src="https://img.shields.io/badge/Antigravity-plugin-e0a526?labelColor=15171b" alt="Antigravity plugin">
   <img src="https://img.shields.io/badge/node-%E2%89%A522-3fb27f?labelColor=15171b" alt="Node 22 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5aa9e6?labelColor=15171b" alt="MIT license"></a>
@@ -85,7 +85,7 @@ This is an early release, tested on macOS and Windows so far. Reports from other
 
 | | Status |
 |---|---|
-| macOS, Antigravity 1.5.18 | Tested daily by the author |
+| macOS, Antigravity 1.5.18–1.5.20 | Tested daily by the author |
 | Windows | Fresh install of v0.1.1 tested and working |
 | Linux | Not tested yet. Antigravity's data paths or Language Server discovery may differ. |
 | Gemini models (incl. orchestrated plan → execute) | Tested |
@@ -93,7 +93,7 @@ This is an early release, tested on macOS and Windows so far. Reports from other
 
 Known limitations:
 
-- **Inline chat banner is locked off.** Antigravity 1.5.18 drops `metadata.user_markdown`. The setting unlocks once Antigravity fixes it.
+- **Inline chat banner is locked off.** Antigravity (still on 1.5.20) drops `metadata.user_markdown`. The setting unlocks once Antigravity fixes it.
 - **The quota forecast needs history.** "Runs out in ~X" appears after about 10 minutes of samples. Until then you see only the reset time.
 - **Reload after edits.** Antigravity caches the sidecar, so after changing `core/` or `sidecars/`, toggle the plugin off and on.
 - **The context breakdown is an estimate.** Category sizes are scaled to the exact token total the model reports, so the total is exact but the split is approximate.
@@ -102,7 +102,7 @@ Known limitations:
 
 - **Local only.** It reads Antigravity's local transcripts, the local Language Server's quota RPCs, and local MCP and skill definitions. No analytics are collected; the only network call is a once-a-day version check to GitHub's public releases API, which you can turn off in Settings.
 - **No tokens.** The panel runs beside the chat as a sidecar. The tools the UI calls for itself are hidden from the model (`visibility: ["app"]`).
-- **Inline chat banner:** a per-step banner inside the chat is built but **locked off**. Antigravity 1.5.18 drops `metadata.user_markdown`, so it waits for a host fix.
+- **Inline chat banner:** a per-step banner inside the chat is built but **locked off**. Antigravity (still on 1.5.20) drops `metadata.user_markdown`, so it waits for a host fix.
 
 ## How it works
 

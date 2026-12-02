@@ -127,3 +127,37 @@ test('fallback mode keeps Carbon separate when quota differs and folds Argon whe
   assert.ok(gemini.models.includes('Gemini 4 Argon (High)'));
   assert.equal(carbon.fiveHour.remainingPct, 90);
 });
+
+test('shared Gemini group whose description lists Carbon and Argon stays one pool (Antigravity 1.5.20 shape)', () => {
+  const now = Date.parse('2026-12-02T12:00:00Z');
+  const win = { remainingFraction: 0.99, resetTime: '2026-12-02T13:33:29Z' };
+  const pools = parseQuotaPools(
+    {
+      groups: [
+        {
+          displayName: 'Gemini Models',
+          description: 'Models within this group: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon)',
+          buckets: [
+            { bucketId: 'gemini-weekly', displayName: 'Weekly Limit Remaining', remainingFraction: 0.98, resetTime: '2026-12-08T15:42:35Z' },
+            { bucketId: 'gemini-5h', displayName: 'Five Hour Limit Remaining', ...win },
+          ],
+        },
+        {
+          displayName: 'Claude and GPT models',
+          description: 'Models within this group: Claude Opus 5.5, Claude Sonnet 5.5',
+          buckets: [{ bucketId: '3p-5h', displayName: 'Five Hour Limit Remaining', remainingFraction: 1 }],
+        },
+      ],
+    },
+    [
+      { label: 'Gemini 4 Neon (High)', modelId: 'gemini-4-neon-high', quotaInfo: win },
+      { label: 'Gemini 4 Carbon (High)', modelId: 'gemini-4-carbon-high', quotaInfo: win },
+      { label: 'Orchestrator (Argon)', modelId: 'gemini-pro-orchestrator-argon', quotaInfo: win },
+    ],
+    now
+  );
+
+  assert.deepEqual(pools.map((p) => p.poolKey), ['gemini', 'claude-gpt']);
+  assert.ok(pools[0].models.includes('Gemini 4 Carbon (High)'));
+  assert.ok(pools[0].weekly && pools[0].fiveHour);
+});

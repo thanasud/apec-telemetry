@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+### Fixed
+
+- Antigravity 1.5.20 lists Carbon and Argon in the shared Gemini quota group's description, which made the panel show a fake third "Gemini 4 Carbon" pool. The shared group is now kept as one pool.
+- Inline chat banner re-tested on Antigravity 1.5.20: still dropped by the host, so it stays locked off.
+
 ## [0.1.3] - 2026-11-30
 
 ### Added
@@ -54,7 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Lifecycle hooks** (`hooks/telemetry-hook.mjs`) for live state updates. The zero-token inline phase banner is built but locked off until Antigravity fixes `metadata.user_markdown` (broken on 1.5.18).
   - **MCP App** (`mcp/server.mjs`) exposing `open_telemetry`, `apec_get_telemetry`, and `apec_update_settings` as a full-page `global` view (the Side Panel itself is the sidecar).
 
-[Unreleased]: https://github.com/thanasud/apec-telemetry/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/thanasud/apec-telemetry/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/thanasud/apec-telemetry/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/thanasud/apec-telemetry/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/thanasud/apec-telemetry/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/thanasud/apec-telemetry/compare/v0.1.0...v0.1.1

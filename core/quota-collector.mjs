@@ -52,10 +52,12 @@ export function classifyBucketWindow(bucket, nowMs = Date.now()) {
 
 function classifyPoolKey(groupName = '', groupDesc = '', bucketId = '', bucketName = '') {
   const primary = `${bucketId} ${bucketName} ${groupName}`;
-  if (/carbon/i.test(primary) || (/\bcarbon\b/i.test(groupDesc) && !/\bflash\b/i.test(groupDesc))) {
+  // A description naming other Gemini families (Antigravity 1.5.20+) is the shared pool, not a dedicated one.
+  const sharedDesc = /\b(flash|neon|hydrogen)\b/i.test(groupDesc);
+  if (/carbon/i.test(primary) || (/\bcarbon\b/i.test(groupDesc) && !sharedDesc)) {
     return { poolKey: 'carbon', label: 'Gemini 4 Carbon' };
   }
-  if (/argon/i.test(primary) || (/\bargon\b/i.test(groupDesc) && !/\bflash\b/i.test(groupDesc))) {
+  if (/argon/i.test(primary) || (/\bargon\b/i.test(groupDesc) && !sharedDesc)) {
     return { poolKey: 'argon', label: 'Gemini 4 Argon' };
   }
   if (/3p|claude|anthropic|gpt|openai|sonnet|opus|haiku|third[-_\s]?party/i.test(`${primary} ${groupDesc}`)) {
