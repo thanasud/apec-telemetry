@@ -17,7 +17,7 @@
     "validate": "agy plugin validate --strict ."
   },
   "devDependencies": {
-    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@modelcontextprotocol/ext-apps": "^1.0.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
